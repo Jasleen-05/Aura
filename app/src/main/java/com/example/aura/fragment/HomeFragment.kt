@@ -10,6 +10,7 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageButton
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import com.example.aura.R
 import android.media.MediaPlayer
@@ -48,6 +49,7 @@ class HomeFragment : Fragment(), OnMapReadyCallback {
     private var mediaPlayer: MediaPlayer? = null
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     private lateinit var locationPermissionRequest: ActivityResultLauncher<String>
+    private lateinit var sosSmsController: SosSmsController
     private lateinit var crimeDataList: List<CrimeData>
     private lateinit var heatmapProvider: HeatmapTileProvider
 
@@ -62,6 +64,7 @@ class HomeFragment : Fragment(), OnMapReadyCallback {
                     Toast.makeText(requireContext(), "Location permission denied", Toast.LENGTH_SHORT).show()
                 }
             }
+        sosSmsController = SosSmsController(this)
     }
 
     override fun onCreateView(
@@ -69,34 +72,41 @@ class HomeFragment : Fragment(), OnMapReadyCallback {
         savedInstanceState: Bundle?
     ): View? {
         val view= inflater.inflate(R.layout.fragment_home, container, false)
+        val displayName = requireContext()
+            .getSharedPreferences("UserPrefs", android.content.Context.MODE_PRIVATE)
+            .getString("NAME", null)
+            ?.trim()
+            .orEmpty()
+        view.findViewById<TextView>(R.id.usernameText).text =
+            if (displayName.isBlank()) "Hello" else "Hello, $displayName"
         val emergencyButton: Button = view.findViewById(R.id.alertButton)
         emergencyButton.setOnClickListener {
-            Toast.makeText(requireContext(), "Emergency Alert Sent!", Toast.LENGTH_SHORT).show()
+            sosSmsController.launch()
         }
         val alertFamilyButton: ImageButton = view.findViewById(R.id.btnAlertFamily)
         alertFamilyButton.setOnClickListener {
-            Toast.makeText(requireContext(), "Alerting Family...", Toast.LENGTH_SHORT).show()
+            sosSmsController.launch()
         }
         val medicalConnectButton: ImageButton = view.findViewById(R.id.btnMedicalConnect)
         medicalConnectButton.setOnClickListener {
-            Toast.makeText(requireContext(), "Connecting to Medical Help...", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Medical help is not connected in this prototype.", Toast.LENGTH_SHORT).show()
         }
         val askDoctorButton: ImageButton = view.findViewById(R.id.btnAskDoctor)
         askDoctorButton.setOnClickListener {
-            Toast.makeText(requireContext(), "Sending location to Police", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Police reporting is not connected. Contact local emergency services directly.", Toast.LENGTH_LONG).show()
         }
         val shoutOutButton: ImageButton = view.findViewById(R.id.btnShoutOut)
         shoutOutButton.setOnClickListener {
-            Toast.makeText(requireContext(), "ShoutOut sent! Help is on the way", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Playing the emergency sound preview. No one is notified.", Toast.LENGTH_LONG).show()
             playEmergencySound()
         }
         val nearbyButton: ImageButton = view.findViewById(R.id.btnNearby)
         nearbyButton.setOnClickListener {
-            Toast.makeText(requireContext(), "Alerting Nearby Areas", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Nearby alerts are a demo only.", Toast.LENGTH_SHORT).show()
         }
         val bodyGuardButton: ImageButton = view.findViewById(R.id.btnBodyGuard)
         bodyGuardButton.setOnClickListener {
-            Toast.makeText(requireContext(), "Sent location to Emergency Contacts", Toast.LENGTH_SHORT).show()
+            sosSmsController.launch()
         }
         return view
     }

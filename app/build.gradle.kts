@@ -51,7 +51,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    implementation(libs.porcupine)
     implementation(libs.play.services.location)
     implementation(libs.tensorflow.lite)
     implementation(libs.maps.utils)

@@ -10,17 +10,18 @@ import androidx.appcompat.app.AppCompatActivity
 import com.example.aura.R
 
 class RegisterActivity : AppCompatActivity() {
-    lateinit var etUsername: EditText
-    lateinit var etPassword: EditText
-    lateinit var btnRegister: Button
-    lateinit var etName: EditText
-    lateinit var etMobile: EditText
+    private lateinit var etUsername: EditText
+    private lateinit var etPassword: EditText
+    private lateinit var btnRegister: Button
+    private lateinit var etName: EditText
+    private lateinit var etMobile: EditText
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContentView(R.layout.activity_register)
         etUsername = findViewById(R.id.etUsername)
         etPassword = findViewById(R.id.etPassword)
+        etName = findViewById(R.id.etName)
         btnRegister = findViewById(R.id.btnRegister)
         etMobile = findViewById(R.id.etMobile)
 
@@ -37,6 +38,8 @@ class RegisterActivity : AppCompatActivity() {
                 val editor = sharedPreferences.edit()
                 editor.putString("USERNAME", username)
                 editor.putString("PASSWORD", password)
+                editor.putString("NAME", name)
+                editor.putString("MOBILE", mobile)
                 editor.apply()
 
                 Toast.makeText(this, "Registered Successfully", Toast.LENGTH_SHORT).show()

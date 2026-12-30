@@ -14,7 +14,7 @@
             android:id="@+id/usernameText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Hello, Arhasi"
+            android:text="Hello"
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginLeft="15dp"
@@ -61,6 +61,7 @@
                 android:layout_margin="5dp"
                 android:textColor="@android:color/white"
                 android:src="@drawable/alert"
+                android:contentDescription="Open SOS message for emergency contact"
                 android:scaleType="fitCenter"
                 android:background="@android:color/transparent"
                 android:layout_marginLeft="20dp"/>
@@ -71,6 +72,7 @@
                 android:layout_height="90sp"
                 android:layout_margin="5dp"
                 android:src="@drawable/medical"
+                android:contentDescription="Medical help demo"
                 android:textColor="@android:color/white"
                 android:scaleType="fitCenter"
                 android:background="@android:color/transparent"
@@ -84,6 +86,7 @@
                 android:backgroundTint="#ffc107"
                 android:textColor="@android:color/white"
                 android:src="@drawable/police"
+                android:contentDescription="Police reporting demo"
                 android:scaleType="fitCenter"
                 android:background="@android:color/transparent"
                 android:layout_marginLeft="20dp"/>
@@ -96,6 +99,7 @@
                 android:backgroundTint="@color/black"
                 android:textColor="@android:color/white"
                 android:src="@drawable/shoutout"
+                android:contentDescription="Play emergency sound preview"
                 android:scaleType="fitCenter"
                 android:background="@android:color/transparent"
                 android:layout_marginLeft="20dp"/>
@@ -108,6 +112,7 @@
                 android:backgroundTint="@color/black"
                 android:textColor="@android:color/white"
                 android:src="@drawable/nearby"
+                android:contentDescription="Nearby alerts demo"
                 android:scaleType="fitCenter"
                 android:background="@android:color/transparent"
                 android:layout_marginLeft="20dp"/>
@@ -120,6 +125,7 @@
                 android:backgroundTint="@color/black"
                 android:textColor="@android:color/white"
                 android:src="@drawable/emergency"
+                android:contentDescription="Open SOS message for emergency contact"
                 android:scaleType="fitCenter"
                 android:background="@android:color/transparent"
                 android:layout_marginLeft="20dp"/>
@@ -129,7 +135,7 @@
         android:id="@+id/alertButton"
         android:layout_width="80dp"
         android:layout_height="80dp"
-        android:text="SOS"
+        android:text="SOS SMS"
         android:textSize="16sp"
         android:textColor="@android:color/white"
         android:backgroundTint="#b71c1c"

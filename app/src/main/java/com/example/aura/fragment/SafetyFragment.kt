@@ -11,6 +11,13 @@ import android.widget.Toast
 import com.example.aura.R
 
 class SafetyFragment : Fragment() {
+    private lateinit var sosSmsController: SosSmsController
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        sosSmsController = SosSmsController(this)
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -22,19 +29,19 @@ class SafetyFragment : Fragment() {
         val btnInstantSOS = view.findViewById<ImageButton>(R.id.btnInstantSOS)
 
         btnLiveSafety.setOnClickListener {
-            Toast.makeText(requireContext(), "Live Safety Activated", Toast.LENGTH_SHORT).show()
+            sosSmsController.launch()
         }
 
         btnSafeZone.setOnClickListener {
-            Toast.makeText(requireContext(), "Companion Mode Activated", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Companion mode is a demo only.", Toast.LENGTH_SHORT).show()
         }
 
         btnSafeSOS.setOnClickListener {
-            Toast.makeText(requireContext(), "Safe SOS Activated", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Route safety is a demo only.", Toast.LENGTH_SHORT).show()
         }
 
         btnInstantSOS.setOnClickListener {
-            Toast.makeText(requireContext(), "Instant SOS Sent!", Toast.LENGTH_SHORT).show()
+            sosSmsController.launch()
         }
         return view
     }
