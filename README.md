@@ -1,57 +1,33 @@
-## **AURA - AI-Driven Women's Safety Ecosystem**
+# AURA — Women's Safety App (Prototype)
 
-AURA is an AI-powered safety ecosystem designed to provide comprehensive protection and proactive safety measures for women. It leverages advanced analytics, real-time threat detection, and AI-driven functionalities to enhance public safety, prevent crimes, and provide quick emergency assistance.
+An Android prototype built with Kotlin and XML.
 
-🚀 Features
+> **Safety note:** AURA is not an emergency service. Its SOS feature opens an SMS draft for the user to review and send. It does not send messages automatically or dispatch help. Do not rely on this prototype in an emergency.
 
-1. AI-Based Behavioral Profiling: Analyzes behavioral patterns to identify potential threats and notify users in real-time.
-2. Real-Time AR Environment Scanning: Scans the surroundings using Augmented Reality to detect potential threats and provide situational alerts.
-3. Voice-Activated SOS System: Allows users to activate emergency alerts via voice commands, even in distress situations.
-4. AI-Generated Digital Shields: Employs AI to create digital shields that can protect user data and identity in emergencies.
-5. Emotion Recognition for Mental Health: Detects emotional distress and initiates appropriate support actions.
-6. Holographic Safety Assistants: Provides a virtual assistant for guidance and navigation in potentially unsafe areas.
-7. Crowdsourced Safety Radar with Gamification: Integrates user-generated data to map safe and unsafe zones, encouraging community participation through gamification.
-8. Integrated Wearables: Syncs with smart devices to track vitals and alert authorities in critical situations.
-9. AI-Driven Legal Assistance: Connects users with legal resources and assistance during emergencies.
-10. Virtual Safety Companion: Acts as a personal AI assistant to accompany users during travel or in unfamiliar areas.
+## Current screens
 
-🛠️ Tech Stack
+- Login and registration for a local demo account.
+- Home map with a crime heatmap based on the bundled CSV data.
+- Experimental danger-level prediction screen using the bundled TensorFlow Lite model.
+- Legal information and a scripted, keyword-based chat helper. It is not legal advice.
+- SOS SMS draft addressed to a user-entered emergency contact, with a maps link when location permission and a location fix are available.
 
-* Frontend: XML
-* Backend: Kotlin
-  
-📦 Installation
+Other dashboard actions are demo placeholders. The app does not provide voice-activated SOS, AR scanning, emotion recognition, wearable integration, behavioral profiling, or automatic alerts to police or emergency contacts.
 
-1. Clone the repository:
+## Run the app
 
-   ```bash
-   git clone https://github.com/Jasleen-05/Aura.git
-   cd Aura
+1. Clone this repository and open the project folder in Android Studio.
+2. Create a Google Maps API key restricted to the Android package `com.example.aura`, the appropriate signing-certificate SHA-1 fingerprint, and Maps SDK for Android.
+3. Add the key to the project-root `local.properties` file:
+
+   ```properties
+   MAPS_API_KEY=your_restricted_key
    ```
 
-2. Install dependencies:
+   `local.properties` is local configuration and must not be committed.
 
-   ```bash
-   npm install
-   ```
+4. Sync Gradle and run the app on an Android device or emulator. The SOS flow requires an SMS app; it asks for location permission before adding a location link.
 
-3. Configure environment variables in `.env` file.
+## SOS behavior
 
-4. Start the development server:
-
-   ```bash
-   npm start
-   ```
-
-✅ Usage
-
-* Launch the application.
-* Register or login.
-* Access the main dashboard to use features such as SOS.
-
-📧 Contact
-
-For queries, contact jasleenkaur11rps@gmail.com
----
-
-Feel safer, stay protected – with AURA.
+The first SOS use asks for an emergency contact number and stores it on the device. AURA then opens the SMS app with a draft and a location link when available. The user must review and send the message. AURA does not place calls or contact responders.

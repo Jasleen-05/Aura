@@ -17,11 +17,6 @@ class ProfileFragment : Fragment() {
 
     lateinit var recyclerDashboard: RecyclerView
     lateinit var layoutManager: RecyclerView.LayoutManager
-    val profileList= arrayListOf<Profile>(
-        Profile("Name: Arhasi Soni",R.drawable.women,R.color.name),
-        Profile("Mobile No: 9827123456",R.drawable.phone,R.color.mobile),
-        Profile("Email Id: arhasisoni@gmail.com",R.drawable.email,R.color.email)
-    )
     lateinit var recyclerAdapter: DashboardRecyclerAdapter
 
     override fun onCreateView(
@@ -29,6 +24,13 @@ class ProfileFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         val view=inflater.inflate(R.layout.fragment_profile, container, false)
+        val preferences = requireContext().getSharedPreferences("UserPrefs", Context.MODE_PRIVATE)
+        val profileList = arrayListOf(
+            Profile("Name: ${preferences.getString("NAME", "Not provided")}", R.drawable.women, R.color.name),
+            Profile("Mobile No: ${preferences.getString("MOBILE", "Not provided")}", R.drawable.phone, R.color.mobile),
+            Profile("Email Id: ${preferences.getString("USERNAME", "Not provided")}", R.drawable.email, R.color.email),
+            Profile("Blood Group: Not provided", R.drawable.blood, R.color.blood)
+        )
         recyclerDashboard=view.findViewById(R.id.recyclerDashboard)
         layoutManager= LinearLayoutManager(activity)
         recyclerAdapter=DashboardRecyclerAdapter(activity as Context, profileList)

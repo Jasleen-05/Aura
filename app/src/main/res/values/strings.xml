@@ -4,10 +4,10 @@
     <string name="underline"><u>Register Yourself</u></string>
     <string name="dashboard">Dashboard</string>
     <string name="emergency_features">Emergency Features</string>
-    <string name="live_safety_monitoring"><![CDATA[Live Safety & Monitoring]]></string>
-    <string name="ai_smart_protection"><![CDATA[AI & Smart Protection]]></string>
+    <string name="live_safety_monitoring">SOS Messaging</string>
+    <string name="ai_smart_protection">Protection Demo</string>
     <string name="legal_assistance">Legal Assistance</string>
-    <string name="community_engagement"><![CDATA[Community & Engagement]]></string>
+    <string name="community_engagement">Community Demo</string>
     <string name="settings_customization"><![CDATA[Settings & Customization]]></string>
     <string name="help_support"><![CDATA[Help & Support]]></string>
     <string name="navigation_drawer">Navigation Drawer</string>

@@ -14,7 +14,7 @@
             android:id="@+id/tvHeader"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Live Safety and Monitoring"
+            android:text="SOS Messaging"
             android:textSize="20sp"
             android:textColor="@color/black"
             android:layout_centerHorizontal="true"
@@ -24,7 +24,7 @@
             android:id="@+id/btnLiveSafety"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Live Safe: SOS"
+            android:text="Open SOS SMS"
             android:backgroundTint="#4a148c"
             android:textColor="@android:color/white"
             android:layout_below="@id/tvHeader"
@@ -51,7 +51,8 @@
                 android:layout_marginRight="5dp"
                 android:scaleType="fitCenter"
                 android:background="@android:color/transparent"
-                android:src="@drawable/companion"/>
+                android:src="@drawable/companion"
+                android:contentDescription="Companion mode demo" />
             <ImageButton
                 android:id="@+id/btnSafeSOS"
                 android:layout_width="90dp"
@@ -62,6 +63,7 @@
                 android:layout_weight="1"
                 android:layout_marginRight="5dp"
                 android:src="@drawable/route"
+                android:contentDescription="Route safety demo"
                 android:scaleType="fitCenter"
                 android:background="@android:color/transparent"/>
             <ImageButton
@@ -75,7 +77,8 @@
                 android:layout_marginRight="5dp"
                 android:scaleType="fitCenter"
                 android:background="@android:color/transparent"
-                android:src="@drawable/crowd"/>
+                android:src="@drawable/crowd"
+                android:contentDescription="Open SOS message" />
         </LinearLayout>
     </RelativeLayout>
 </FrameLayout>
